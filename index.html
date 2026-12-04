@@ -13,6 +13,17 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content="MyWebSite" />
 <link rel="manifest" href="/site.webmanifest" />
+<style>
+  /* Coming-soon placeholder badges, used until the real store links go live. */
+  .store-badge-disabled {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.55;
+    cursor: not-allowed;
+    user-select: none;
+  }
+</style>
 </head>
 <body>
 
@@ -36,15 +47,34 @@
         Browse and save recipes, plan out your week, create grocery lists and more!
       </p>
       <div class="hero-cta">
-        <!-- Placeholder badge — swap for Apple's own official "Download on the App
-             Store" artwork (developer.apple.com/app-store/marketing/guidelines/) before
-             publishing -->
+        <!-- Both store links are commented out until Easy Dine is actually live on
+             each platform. Uncomment the one that ships first and remove its
+             matching "Coming soon" badge below.
         <a class="store-badge" href="https://apps.apple.com/app/id6815075286" aria-label="Download Easy Dine on the App Store">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           Download on the App Store
         </a>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.bilalalikazmi.easydine" aria-label="Get Easy Dine on Google Play">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Get it on Google Play
+        </a>
+        -->
+        <span class="store-badge store-badge-disabled" aria-disabled="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Coming soon on the App Store
+        </span>
+        <span class="store-badge store-badge-disabled" aria-disabled="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Coming soon on Google Play
+        </span>
         <span class="hero-note">Free to start · Pro unlocks AI recipe tools</span>
       </div>
     </div>
@@ -138,12 +168,32 @@
     <h2>Get dinner sorted.</h2>
     <p>Easy Dine is free to start — download it and see what's for dinner.</p>
     <div class="hero-cta">
+      <!--
       <a class="store-badge" href="https://apps.apple.com/app/id6815075286" aria-label="Download Easy Dine on the App Store">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Download on the App Store
       </a>
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.bilalalikazmi.easydine" aria-label="Get Easy Dine on Google Play">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Get it on Google Play
+      </a>
+      -->
+      <span class="store-badge store-badge-disabled" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Coming soon on the App Store
+      </span>
+      <span class="store-badge store-badge-disabled" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Coming soon on Google Play
+      </span>
     </div>
   </div>
 </section>
