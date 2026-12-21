@@ -16,7 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<meta name="apple-mobile-web-app-title" content="Easy Dine" />
 <link rel="manifest" href="/site.webmanifest" />
 </head>
 
@@ -195,9 +195,14 @@
                     <li>Save recipes and build grocery lists.</li>
                     <li>Plan meals and post reviews and comments.</li>
                     <li>
-                        Provide AI-assisted features including recipe
-                        chat, video recipe import, recipe remixing,
-                        ingredient estimates, and healthiness notes.
+                        Provide AI-assisted features, including recipe
+                        chat; importing a recipe from a video, a photo,
+                        or a link; generating a recipe from ingredients
+                        you already have; recipe remixing; ingredient
+                        estimates; healthiness notes; estimating a
+                        meal's nutrition from a photo you provide; and
+                        estimating your grocery spending from a photo
+                        of a receipt.
                     </li>
                     <li>Display relevant prices and currency.</li>
                     <li>Personalize recipe suggestions.</li>
@@ -279,22 +284,33 @@
                             <tr>
                                 <td>Google Gemini API</td>
                                 <td>
-                                    Recipe extraction from imported
-                                    videos
+                                    Extracting a recipe from an imported
+                                    video, a photo (of a recipe card,
+                                    cookbook page, or similar), or a
+                                    list of ingredients you already
+                                    have; estimating a meal's nutrition
+                                    from a photo you provide; and
+                                    estimating your grocery spending
+                                    from a photo of a receipt
                                 </td>
                                 <td>
-                                    Video content or submitted link
+                                    The video, photo, submitted link,
+                                    or ingredient list you provide for
+                                    that specific feature
                                 </td>
                             </tr>
 
                             <tr>
                                 <td>Anthropic Claude</td>
                                 <td>
-                                    AI recipe remixing, estimates,
-                                    and healthiness notes
+                                    Importing a recipe from a web link,
+                                    AI recipe remixing, ingredient and
+                                    price estimates, and healthiness
+                                    notes
                                 </td>
                                 <td>
-                                    Relevant recipe/ingredient text
+                                    Relevant recipe/ingredient text, or
+                                    the submitted link
                                 </td>
                             </tr>
 
@@ -326,6 +342,18 @@
                                 </td>
                                 <td>
                                     Video URL
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Mux</td>
+                                <td>
+                                    Hosts and streams the video you
+                                    attach to your own posted recipe
+                                </td>
+                                <td>
+                                    That video file, for as long as
+                                    it's attached to your recipe
                                 </td>
                             </tr>
 
@@ -373,8 +401,12 @@
 
                 <p>
                     Any video uploaded or linked for the AI recipe-import
-                    feature is transient. It is processed for that
-                    request and then deleted from storage.
+                    feature is transient — it's processed for that
+                    request and then deleted from storage. That's
+                    different from a video you attach to your own
+                    posted recipe: that video is hosted by Mux for as
+                    long as it stays attached to your recipe, so it can
+                    be streamed back to you and other users.
                 </p>
 
             </section>
