@@ -1,16 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
-<link rel="manifest" href="/site.webmanifest" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Opening Easy Dine…</title>
   <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/chef-headshot.png">
+  <link rel="apple-touch-icon" href="assets/chef-headshot.png">
   <style>
     :root {
       --cream: #FDF8F0;
@@ -124,6 +120,45 @@
     var deepLink = 'myapp://' + path.replace(/^\//, '');
 
     document.getElementById('openBtn').setAttribute('href', deepLink);
+
+    // Channel-tagged link tracking — "channel tagged links" (docs/easy-dine-
+    // link-clicks.sql has the full reasoning): with no install-attribution SDK
+    // anywhere in the app, this is the only place that can record which
+    // ?utm_source=... a click actually came from before it redirects onward.
+    // Fire-and-forget, same "a secondary, non-essential action never blocks or
+    // delays the real flow" convention the app itself uses for its own
+    // best-effort writes (maybeRequestAppReview, src/lib/app-review.ts) — the
+    // redirect below never waits on this, and a failed/blocked request (an ad
+    // blocker, offline, whatever) silently does nothing rather than erroring.
+    // The anon key here is the same public key already shipped inside the
+    // mobile app's own bundle — safe to embed in a static page because RLS on
+    // `link_clicks` only ever grants it insert, nothing else.
+    (function () {
+      var utmSource = params.get('utm_source');
+      var utmMedium = params.get('utm_medium');
+      var utmCampaign = params.get('utm_campaign');
+      if (!utmSource && !utmMedium && !utmCampaign) return;
+
+      try {
+        fetch('https://ospipjbybwiwpoilflyc.supabase.co/rest/v1/link_clicks', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zcGlwamJ5Yndpd3BvaWxmbHljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2MzExMDUsImV4cCI6MjEwNDIwNzEwNX0.y74K0OAPlTUeo7zmQlAGSUz-le4TXhsaamiRys0EDLc',
+          },
+          body: JSON.stringify({
+            utm_source: utmSource,
+            utm_medium: utmMedium,
+            utm_campaign: utmCampaign,
+            target_path: path || null,
+            user_agent: (navigator.userAgent || '').slice(0, 500),
+          }),
+          keepalive: true,
+        }).catch(function () {});
+      } catch (e) {
+        // Fetch unsupported or blocked outright — never let this affect the redirect.
+      }
+    })();
 
     // Attempt the deep link automatically. Mobile browsers generally allow a
     // top-level navigation to a custom scheme triggered during initial page load
