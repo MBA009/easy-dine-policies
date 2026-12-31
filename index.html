@@ -193,6 +193,14 @@
         <p>Scan a grocery receipt and Easy Dine totals it up and matches it against your list, so your real spending stays in view.</p>
       </div>
     </div>
+
+    <div class="feature-row">
+      <div class="feature-shot"><img src="assets/screens/screen-9.png" alt="Settings screen with theme, language and currency options"></div>
+      <div class="feature-copy">
+        <h3>Make it yours</h3>
+        <p>Nine color themes, 15 languages, your own currency — Easy Dine looks and reads the way you want it to.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -250,5 +258,40 @@
   </div>
 </footer>
 
+<script>
+  // Channel-tagged link tracking — same mechanism and table as open.html
+  // (docs/easy-dine-link-clicks.sql), extended to this page since most
+  // "check out this app" posts link here, not to a specific recipe/profile.
+  // `target_path` records which marketing page was visited (there's no deep-
+  // link path concept here, unlike open.html's own use of that column).
+  // Fire-and-forget — never affects this page even if it fails outright.
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var utmSource = params.get('utm_source');
+    var utmMedium = params.get('utm_medium');
+    var utmCampaign = params.get('utm_campaign');
+    if (!utmSource && !utmMedium && !utmCampaign) return;
+
+    try {
+      fetch('https://ospipjbybwiwpoilflyc.supabase.co/rest/v1/link_clicks', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zcGlwamJ5Yndpd3BvaWxmbHljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2MzExMDUsImV4cCI6MjEwNDIwNzEwNX0.y74K0OAPlTUeo7zmQlAGSUz-le4TXhsaamiRys0EDLc',
+        },
+        body: JSON.stringify({
+          utm_source: utmSource,
+          utm_medium: utmMedium,
+          utm_campaign: utmCampaign,
+          target_path: location.pathname,
+          user_agent: (navigator.userAgent || '').slice(0, 500),
+        }),
+        keepalive: true,
+      }).catch(function () {});
+    } catch (e) {
+      // Fetch unsupported or blocked outright — never let this affect the page.
+    }
+  })();
+</script>
 </body>
 </html>
